@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for integrating prebuilt Telegram TDLib binaries (classes3.jar Java bindings and arm64-v8a libtdjni.so native JNI library) from ganjarboy033/lib into NEXORA CLOUD, aligning ABI packaging, Gradle dependency resolution, and TdClient/TdCloud runtime linkage verification.",
+  "updatedAt":  "2026-12-03T12:36:52.451988127Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

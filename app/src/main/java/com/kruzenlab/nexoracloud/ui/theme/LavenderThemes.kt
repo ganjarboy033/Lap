@@ -1,0 +1,755 @@
+package com.kruzenlab.nexoracloud.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+enum class LavenderThemeName(val displayName: String) {
+    Ocean("Ocean"),
+    Butterfly("Butterfly"),
+    Apple("Apple"),
+    Mint("Mint"),
+    Cactus("Cactus"),
+    DragonFruit("Dragon Fruit"),
+    Apricot("Apricot"),
+    Forest("Forest"),
+    Lemon("Lemon"),
+    Sunset("Sunset");
+
+    companion object {
+        fun fromString(raw: String?): LavenderThemeName =
+            entries.firstOrNull { it.name.equals(raw, ignoreCase = true) } ?: Ocean
+    }
+}
+
+enum class AppStyle(val label: String) {
+    System("System"),
+    Light("Light"),
+    Dark("Dark"),
+    Night("Night AMOLED"),
+    Transparent("Transparent Glass");
+
+    companion object {
+        fun fromString(raw: String?): AppStyle =
+            entries.firstOrNull { it.name.equals(raw, ignoreCase = true) } ?: System
+    }
+}
+
+enum class WallpaperScale(val label: String) {
+    Crop("Fill & Crop"),
+    Fit("Fit Screen");
+
+    companion object {
+        fun fromString(raw: String?): WallpaperScale =
+            entries.firstOrNull { it.name.equals(raw, ignoreCase = true) } ?: Crop
+    }
+}
+
+enum class ContrastMode(val label: String) {
+    Auto("Auto"),
+    Dark("Dark Glass (Light Text)"),
+    Light("Light Glass (Dark Text)");
+
+    companion object {
+        fun fromString(raw: String?): ContrastMode =
+            entries.firstOrNull { it.name.equals(raw, ignoreCase = true) } ?: Auto
+    }
+}
+
+data class LavenderPalette(
+    val primary: Color,
+    val onPrimary: Color,
+    val primaryContainer: Color,
+    val onPrimaryContainer: Color,
+    val secondary: Color,
+    val onSecondary: Color,
+    val secondaryContainer: Color,
+    val onSecondaryContainer: Color,
+    val tertiary: Color,
+    val tertiaryContainer: Color,
+    val onTertiaryContainer: Color,
+    val error: Color,
+    val onError: Color,
+    val errorContainer: Color,
+    val onErrorContainer: Color,
+    val background: Color,
+    val onBackground: Color,
+    val surface: Color,
+    val onSurface: Color,
+    val surfaceVariant: Color,
+    val onSurfaceVariant: Color,
+    val outline: Color,
+    val outlineVariant: Color,
+    val surfaceContainerLowest: Color,
+    val surfaceContainerLow: Color,
+    val surfaceContainer: Color,
+    val surfaceContainerHigh: Color,
+    val surfaceContainerHighest: Color
+)
+
+data class LavenderThemePair(
+    val theme: LavenderThemeName,
+    val light: LavenderPalette,
+    val dark: LavenderPalette
+)
+
+/**
+ * Exact 10 Lavender Material Expressive theme palettes ported directly from Lavender's theme definitions.
+ */
+object LavenderPalettes {
+
+    val Butterfly = LavenderThemePair(
+        theme = LavenderThemeName.Butterfly,
+        light = LavenderPalette(
+            primary = Color(0xFF415E91),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFD7E3FF),
+            onPrimaryContainer = Color(0xFF284677),
+            secondary = Color(0xFF565E71),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFDAE2F9),
+            onSecondaryContainer = Color(0xFF3E4759),
+            tertiary = Color(0xFF705574),
+            tertiaryContainer = Color(0xFFFAD8FD),
+            onTertiaryContainer = Color(0xFF573E5C),
+            error = Color(0xFFBA1A1A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF93000A),
+            background = Color(0xFFF9F9FF),
+            onBackground = Color(0xFF191C20),
+            surface = Color(0xFFF9F9FF),
+            onSurface = Color(0xFF191C20),
+            surfaceVariant = Color(0xFFE0E2EC),
+            onSurfaceVariant = Color(0xFF44474E),
+            outline = Color(0xFF74777F),
+            outlineVariant = Color(0xFFC4C6D0),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFF3F3FA),
+            surfaceContainer = Color(0xFFEDEDF4),
+            surfaceContainerHigh = Color(0xFFE7E8EE),
+            surfaceContainerHighest = Color(0xFFE2E2E9)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFFABC7FF),
+            onPrimary = Color(0xFF0C305F),
+            primaryContainer = Color(0xFF284677),
+            onPrimaryContainer = Color(0xFFD7E3FF),
+            secondary = Color(0xFFBEC6DC),
+            onSecondary = Color(0xFF283041),
+            secondaryContainer = Color(0xFF3E4759),
+            onSecondaryContainer = Color(0xFFDAE2F9),
+            tertiary = Color(0xFFDDBCE0),
+            tertiaryContainer = Color(0xFF573E5C),
+            onTertiaryContainer = Color(0xFFFAD8FD),
+            error = Color(0xFFFFB4AB),
+            onError = Color(0xFF690005),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF111318),
+            onBackground = Color(0xFFE2E2E9),
+            surface = Color(0xFF111318),
+            onSurface = Color(0xFFE2E2E9),
+            surfaceVariant = Color(0xFF44474E),
+            onSurfaceVariant = Color(0xFFC4C6D0),
+            outline = Color(0xFF8E9099),
+            outlineVariant = Color(0xFF44474E),
+            surfaceContainerLowest = Color(0xFF0C0E13),
+            surfaceContainerLow = Color(0xFF191C20),
+            surfaceContainer = Color(0xFF1E2025),
+            surfaceContainerHigh = Color(0xFF282A2F),
+            surfaceContainerHighest = Color(0xFF33353A)
+        )
+    )
+
+    val Apple = LavenderThemePair(
+        theme = LavenderThemeName.Apple,
+        light = LavenderPalette(
+            primary = Color(0xFF904B3D),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFFFDAD3),
+            onPrimaryContainer = Color(0xFF733428),
+            secondary = Color(0xFF775750),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFFFDAD3),
+            onSecondaryContainer = Color(0xFF5D3F39),
+            tertiary = Color(0xFF6E5C2E),
+            tertiaryContainer = Color(0xFFF9E0A6),
+            onTertiaryContainer = Color(0xFF554519),
+            error = Color(0xFFBA1A1A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF93000A),
+            background = Color(0xFFFFF8F6),
+            onBackground = Color(0xFF231918),
+            surface = Color(0xFFFFF8F6),
+            onSurface = Color(0xFF231918),
+            surfaceVariant = Color(0xFFF5DDD9),
+            onSurfaceVariant = Color(0xFF534340),
+            outline = Color(0xFF85736F),
+            outlineVariant = Color(0xFFD8C2BD),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFFFF0EE),
+            surfaceContainer = Color(0xFFFCEAE6),
+            surfaceContainerHigh = Color(0xFFF7E4E1),
+            surfaceContainerHighest = Color(0xFFF1DFDB)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFFFFB4A5),
+            onPrimary = Color(0xFF561E14),
+            primaryContainer = Color(0xFF733428),
+            onPrimaryContainer = Color(0xFFFFDAD3),
+            secondary = Color(0xFFE7BDB5),
+            onSecondary = Color(0xFF442A24),
+            secondaryContainer = Color(0xFF5D3F39),
+            onSecondaryContainer = Color(0xFFFFDAD3),
+            tertiary = Color(0xFFDCC48C),
+            tertiaryContainer = Color(0xFF554519),
+            onTertiaryContainer = Color(0xFFF9E0A6),
+            error = Color(0xFFFFB4AB),
+            onError = Color(0xFF690005),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF1A1110),
+            onBackground = Color(0xFFF1DFDB),
+            surface = Color(0xFF1A1110),
+            onSurface = Color(0xFFF1DFDB),
+            surfaceVariant = Color(0xFF534340),
+            onSurfaceVariant = Color(0xFFD8C2BD),
+            outline = Color(0xFFA08C89),
+            outlineVariant = Color(0xFF534340),
+            surfaceContainerLowest = Color(0xFF140C0B),
+            surfaceContainerLow = Color(0xFF231918),
+            surfaceContainer = Color(0xFF271D1B),
+            surfaceContainerHigh = Color(0xFF322826),
+            surfaceContainerHighest = Color(0xFF3D3230)
+        )
+    )
+
+    val Mint = LavenderThemePair(
+        theme = LavenderThemeName.Mint,
+        light = LavenderPalette(
+            primary = Color(0xFF006099),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFF047ABF),
+            onPrimaryContainer = Color(0xFFFDFCFF),
+            secondary = Color(0xFF45617D),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFC0DDFE),
+            onSecondaryContainer = Color(0xFF46617D),
+            tertiary = Color(0xFF00696D),
+            tertiaryContainer = Color(0xFF3F9EA3),
+            onTertiaryContainer = Color(0xFF002F32),
+            error = Color(0xFFBA1A1A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF93000A),
+            background = Color(0xFFF7F9FF),
+            onBackground = Color(0xFF181C20),
+            surface = Color(0xFFFAF9FB),
+            onSurface = Color(0xFF1B1C1D),
+            surfaceVariant = Color(0xFFDCE3EE),
+            onSurfaceVariant = Color(0xFF404750),
+            outline = Color(0xFF707882),
+            outlineVariant = Color(0xFFC0C7D2),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFF5F3F5),
+            surfaceContainer = Color(0xFFEFEDF0),
+            surfaceContainerHigh = Color(0xFFE9E8EA),
+            surfaceContainerHighest = Color(0xFFE3E2E4)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFF98CBFF),
+            onPrimary = Color(0xFF003354),
+            primaryContainer = Color(0xFF3D96DE),
+            onPrimaryContainer = Color(0xFF000D1B),
+            secondary = Color(0xFFADC9E9),
+            onSecondary = Color(0xFF14324C),
+            secondaryContainer = Color(0xFF2D4964),
+            onSecondaryContainer = Color(0xFF9BB8D7),
+            tertiary = Color(0xFF7AD5DA),
+            tertiaryContainer = Color(0xFF3F9EA3),
+            onTertiaryContainer = Color(0xFF002F32),
+            error = Color(0xFFFFB4AB),
+            onError = Color(0xFF690005),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF101418),
+            onBackground = Color(0xFFE0E2E9),
+            surface = Color(0xFF121315),
+            onSurface = Color(0xFFE3E2E4),
+            surfaceVariant = Color(0xFF404750),
+            onSurfaceVariant = Color(0xFFC0C7D2),
+            outline = Color(0xFF8A919C),
+            outlineVariant = Color(0xFF404750),
+            surfaceContainerLowest = Color(0xFF0D0E10),
+            surfaceContainerLow = Color(0xFF1B1C1D),
+            surfaceContainer = Color(0xFF1F2021),
+            surfaceContainerHigh = Color(0xFF292A2C),
+            surfaceContainerHighest = Color(0xFF343537)
+        )
+    )
+
+    val Cactus = LavenderThemePair(
+        theme = LavenderThemeName.Cactus,
+        light = LavenderPalette(
+            primary = Color(0xFF236D00),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFA8F783),
+            onPrimaryContainer = Color(0xFF1B5800),
+            secondary = Color(0xFF256D04),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFA8F783),
+            onSecondaryContainer = Color(0xFF2C730C),
+            tertiary = Color(0xFF006C4E),
+            tertiaryContainer = Color(0xFF00D79E),
+            onTertiaryContainer = Color(0xFF00583E),
+            error = Color(0xFFBA1A1A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF93000A),
+            background = Color(0xFFF3FDE8),
+            onBackground = Color(0xFF161E12),
+            surface = Color(0xFFF3FDE8),
+            onSurface = Color(0xFF161E12),
+            surfaceVariant = Color(0xFFD9E7CC),
+            onSurfaceVariant = Color(0xFF3E4A36),
+            outline = Color(0xFF6E7B64),
+            outlineVariant = Color(0xFFBDCBB1),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFEDF7E2),
+            surfaceContainer = Color(0xFFE8F1DD),
+            surfaceContainerHigh = Color(0xFFE2EBD7),
+            surfaceContainerHighest = Color(0xFFDCE6D2)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFF6DF634),
+            onPrimary = Color(0xFF0F3900),
+            primaryContainer = Color(0xFF236A01),
+            onPrimaryContainer = Color(0xFF9BE977),
+            secondary = Color(0xFF8DDA6A),
+            onSecondary = Color(0xFF0F3900),
+            secondaryContainer = Color(0xFF236A01),
+            onSecondaryContainer = Color(0xFF9BE977),
+            tertiary = Color(0xFF45F4B9),
+            tertiaryContainer = Color(0xFF00D79E),
+            onTertiaryContainer = Color(0xFF00583E),
+            error = Color(0xFFFFB4AB),
+            onError = Color(0xFF690005),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF0E150A),
+            onBackground = Color(0xFFDCE6D2),
+            surface = Color(0xFF0E150A),
+            onSurface = Color(0xFFDCE6D2),
+            surfaceVariant = Color(0xFF3E4A36),
+            onSurfaceVariant = Color(0xFFBDCBB1),
+            outline = Color(0xFF87957D),
+            outlineVariant = Color(0xFF3E4A36),
+            surfaceContainerLowest = Color(0xFF091006),
+            surfaceContainerLow = Color(0xFF161E12),
+            surfaceContainer = Color(0xFF1A2215),
+            surfaceContainerHigh = Color(0xFF242C1F),
+            surfaceContainerHighest = Color(0xFF2F372A)
+        )
+    )
+
+    val DragonFruit = LavenderThemePair(
+        theme = LavenderThemeName.DragonFruit,
+        light = LavenderPalette(
+            primary = Color(0xFF9C12B1),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFFAB0FE),
+            onPrimaryContainer = Color(0xFF793C81),
+            secondary = Color(0xFF85468C),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFFAB0FE),
+            onSecondaryContainer = Color(0xFF793C81),
+            tertiary = Color(0xFFB31253),
+            tertiaryContainer = Color(0xFFD5336C),
+            onTertiaryContainer = Color(0xFFFFFBFF),
+            error = Color(0xFFBA1A1A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF93000A),
+            background = Color(0xFFFFF7FA),
+            onBackground = Color(0xFF221921),
+            surface = Color(0xFFFFF7FA),
+            onSurface = Color(0xFF221921),
+            surfaceVariant = Color(0xFFF2DCEF),
+            onSurfaceVariant = Color(0xFF514251),
+            outline = Color(0xFF837282),
+            outlineVariant = Color(0xFFD5C0D2),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFFFEFFB),
+            surfaceContainer = Color(0xFFFAE9F6),
+            surfaceContainerHigh = Color(0xFFF4E3F0),
+            surfaceContainerHighest = Color(0xFFEEDEEA)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFFFAABFF),
+            onPrimary = Color(0xFF570065),
+            primaryContainer = Color(0xFF6D3074),
+            onPrimaryContainer = Color(0xFFFAB0FE),
+            secondary = Color(0xFFF7ADFB),
+            onSecondary = Color(0xFF50155A),
+            secondaryContainer = Color(0xFF6D3074),
+            onSecondaryContainer = Color(0xFFE89FEC),
+            tertiary = Color(0xFFFFB1C2),
+            tertiaryContainer = Color(0xFFFB5187),
+            onTertiaryContainer = Color(0xFF4A001D),
+            error = Color(0xFFFFB4AB),
+            onError = Color(0xFF690005),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF191119),
+            onBackground = Color(0xFFEEDEEA),
+            surface = Color(0xFF191119),
+            onSurface = Color(0xFFEEDEEA),
+            surfaceVariant = Color(0xFF514251),
+            onSurfaceVariant = Color(0xFFD5C0D2),
+            outline = Color(0xFF9E8B9C),
+            outlineVariant = Color(0xFF514251),
+            surfaceContainerLowest = Color(0xFF140B14),
+            surfaceContainerLow = Color(0xFF221921),
+            surfaceContainer = Color(0xFF261D26),
+            surfaceContainerHigh = Color(0xFF312730),
+            surfaceContainerHighest = Color(0xFF3C323B)
+        )
+    )
+
+    val Apricot = LavenderThemePair(
+        theme = LavenderThemeName.Apricot,
+        light = LavenderPalette(
+            primary = Color(0xFF9D4300),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFF09454),
+            onPrimaryContainer = Color(0xFF4F1E00),
+            secondary = Color(0xFF934B0E),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFF09454),
+            onSecondaryContainer = Color(0xFF672F00),
+            tertiary = Color(0xFF9A3476),
+            tertiaryContainer = Color(0xFFB84D90),
+            onTertiaryContainer = Color(0xFFFFFBFF),
+            error = Color(0xFFBA1A1A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF93000A),
+            background = Color(0xFFFFF8F6),
+            onBackground = Color(0xFF241914),
+            surface = Color(0xFFFFF8F8),
+            onSurface = Color(0xFF201A1D),
+            surfaceVariant = Color(0xFFFCDCCE),
+            onSurfaceVariant = Color(0xFF574238),
+            outline = Color(0xFF8B7266),
+            outlineVariant = Color(0xFFDEC0B3),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFFEF0F4),
+            surfaceContainer = Color(0xFFF8EAEF),
+            surfaceContainerHigh = Color(0xFFF2E5E9),
+            surfaceContainerHighest = Color(0xFFEDDFE3)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFFFFB690),
+            onPrimary = Color(0xFF552100),
+            primaryContainer = Color(0xFFE97227),
+            onPrimaryContainer = Color(0xFF4F1E00),
+            secondary = Color(0xFFFFB688),
+            onSecondary = Color(0xFF512400),
+            secondaryContainer = Color(0xFFF09454),
+            onSecondaryContainer = Color(0xFF672F00),
+            tertiary = Color(0xFFFFAED9),
+            tertiaryContainer = Color(0xFFDA69AD),
+            onTertiaryContainer = Color(0xFF3D002B),
+            error = Color(0xFFFFB4AB),
+            onError = Color(0xFF690005),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF1B110C),
+            onBackground = Color(0xFFF4DED5),
+            surface = Color(0xFF181215),
+            onSurface = Color(0xFFEDDFE3),
+            surfaceVariant = Color(0xFF574238),
+            onSurfaceVariant = Color(0xFFDEC0B3),
+            outline = Color(0xFFA68B7F),
+            outlineVariant = Color(0xFF574238),
+            surfaceContainerLowest = Color(0xFF130C0F),
+            surfaceContainerLow = Color(0xFF201A1D),
+            surfaceContainer = Color(0xFF251E21),
+            surfaceContainerHigh = Color(0xFF2F282B),
+            surfaceContainerHighest = Color(0xFF3B3336)
+        )
+    )
+
+    val Forest = LavenderThemePair(
+        theme = LavenderThemeName.Forest,
+        light = LavenderPalette(
+            primary = Color(0xFF046B5C),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFA0F2DF),
+            onPrimaryContainer = Color(0xFF005045),
+            secondary = Color(0xFF4A635D),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFCDE8E0),
+            onSecondaryContainer = Color(0xFF334B45),
+            tertiary = Color(0xFF436278),
+            tertiaryContainer = Color(0xFFC9E6FF),
+            onTertiaryContainer = Color(0xFF2B4A5F),
+            error = Color(0xFFBA1A1A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF93000A),
+            background = Color(0xFFF5FBF7),
+            onBackground = Color(0xFF171D1B),
+            surface = Color(0xFFF5FBF7),
+            onSurface = Color(0xFF171D1B),
+            surfaceVariant = Color(0xFFDAE5E0),
+            onSurfaceVariant = Color(0xFF3F4946),
+            outline = Color(0xFF6F7976),
+            outlineVariant = Color(0xFFBEC9C5),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFEFF5F2),
+            surfaceContainer = Color(0xFFE9EFEC),
+            surfaceContainerHigh = Color(0xFFE3EAE6),
+            surfaceContainerHighest = Color(0xFFDEE4E1)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFF84D6C3),
+            onPrimary = Color(0xFF00382F),
+            primaryContainer = Color(0xFF005045),
+            onPrimaryContainer = Color(0xFFA0F2DF),
+            secondary = Color(0xFFB1CCC4),
+            onSecondary = Color(0xFF1C352F),
+            secondaryContainer = Color(0xFF334B45),
+            onSecondaryContainer = Color(0xFFCDE8E0),
+            tertiary = Color(0xFFABCAE4),
+            tertiaryContainer = Color(0xFF2B4A5F),
+            onTertiaryContainer = Color(0xFFC9E6FF),
+            error = Color(0xFFFFB4AB),
+            onError = Color(0xFF690005),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF0E1513),
+            onBackground = Color(0xFFDEE4E1),
+            surface = Color(0xFF0E1513),
+            onSurface = Color(0xFFDEE4E1),
+            surfaceVariant = Color(0xFF3F4946),
+            onSurfaceVariant = Color(0xFFBEC9C5),
+            outline = Color(0xFF89938F),
+            outlineVariant = Color(0xFF3F4946),
+            surfaceContainerLowest = Color(0xFF090F0E),
+            surfaceContainerLow = Color(0xFF171D1B),
+            surfaceContainer = Color(0xFF1B211F),
+            surfaceContainerHigh = Color(0xFF252B29),
+            surfaceContainerHighest = Color(0xFF303634)
+        )
+    )
+
+    val Lemon = LavenderThemePair(
+        theme = LavenderThemeName.Lemon,
+        light = LavenderPalette(
+            primary = Color(0xFF666000),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFFFF119),
+            onPrimaryContainer = Color(0xFF4E4A00),
+            secondary = Color(0xFF625E11),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFEBE498),
+            onSecondaryContainer = Color(0xFF353200),
+            tertiary = Color(0xFF4C6700),
+            tertiaryContainer = Color(0xFFCCFE57),
+            onTertiaryContainer = Color(0xFF364A00),
+            error = Color(0xFFB9003A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF93000A),
+            background = Color(0xFFFFFAE5),
+            onBackground = Color(0xFF1D1C10),
+            surface = Color(0xFFFFFAE5),
+            onSurface = Color(0xFF1D1C10),
+            surfaceVariant = Color(0xFFE8E3C6),
+            onSurfaceVariant = Color(0xFF4A4732),
+            outline = Color(0xFF7B785F),
+            outlineVariant = Color(0xFFCCC7AB),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFF9F4DF),
+            surfaceContainer = Color(0xFFF3EEDA),
+            surfaceContainerHigh = Color(0xFFEDE8D4),
+            surfaceContainerHighest = Color(0xFFE7E3CF)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFFF4E700),
+            onPrimary = Color(0xFF353100),
+            primaryContainer = Color(0xFF565000),
+            onPrimaryContainer = Color(0xFFFFF119),
+            secondary = Color(0xFFCFCA72),
+            onSecondary = Color(0xFF343200),
+            secondaryContainer = Color(0xFF4B4800),
+            onSecondaryContainer = Color(0xFFEBE498),
+            tertiary = Color(0xFFC2F34D),
+            tertiaryContainer = Color(0xFF395000),
+            onTertiaryContainer = Color(0xFFD6FF75),
+            error = Color(0xFFFFB2B7),
+            onError = Color(0xFF67001C),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF151408),
+            onBackground = Color(0xFFE7E3CF),
+            surface = Color(0xFF151408),
+            onSurface = Color(0xFFE7E3CF),
+            surfaceVariant = Color(0xFF4A4732),
+            onSurfaceVariant = Color(0xFFCCC7AB),
+            outline = Color(0xFF959177),
+            outlineVariant = Color(0xFF4A4732),
+            surfaceContainerLowest = Color(0xFF100F05),
+            surfaceContainerLow = Color(0xFF1D1C10),
+            surfaceContainer = Color(0xFF212014),
+            surfaceContainerHigh = Color(0xFF2C2A1D),
+            surfaceContainerHighest = Color(0xFF373528)
+        )
+    )
+
+    val Ocean = LavenderThemePair(
+        theme = LavenderThemeName.Ocean,
+        light = LavenderPalette(
+            primary = Color(0xFF505B92),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFDEE1FF),
+            onPrimaryContainer = Color(0xFF384379),
+            secondary = Color(0xFF4F5B92),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFDDE1FF),
+            onSecondaryContainer = Color(0xFF374379),
+            tertiary = Color(0xFF814C77),
+            tertiaryContainer = Color(0xFFFFD7F2),
+            onTertiaryContainer = Color(0xFF67355E),
+            error = Color(0xFFBA1A1A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF93000A),
+            background = Color(0xFFFBF8FF),
+            onBackground = Color(0xFF1B1B21),
+            surface = Color(0xFFFAF8FF),
+            onSurface = Color(0xFF1A1B21),
+            surfaceVariant = Color(0xFFE2E1EC),
+            onSurfaceVariant = Color(0xFF45464F),
+            outline = Color(0xFF767680),
+            outlineVariant = Color(0xFFC6C5D0),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFF4F3FA),
+            surfaceContainer = Color(0xFFEEEDF4),
+            surfaceContainerHigh = Color(0xFFE8E7EF),
+            surfaceContainerHighest = Color(0xFFE3E2E9)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFFB9C3FF),
+            onPrimary = Color(0xFF212C61),
+            primaryContainer = Color(0xFF384379),
+            onPrimaryContainer = Color(0xFFDEE1FF),
+            secondary = Color(0xFFB8C4FF),
+            onSecondary = Color(0xFF1F2D61),
+            secondaryContainer = Color(0xFF374379),
+            onSecondaryContainer = Color(0xFFDDE1FF),
+            tertiary = Color(0xFFF3B2E3),
+            tertiaryContainer = Color(0xFF67355E),
+            onTertiaryContainer = Color(0xFFFFD7F2),
+            error = Color(0xFFFFB4AB),
+            onError = Color(0xFF690005),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF121318),
+            onBackground = Color(0xFFE3E1E9),
+            surface = Color(0xFF121318),
+            onSurface = Color(0xFFE3E2E9),
+            surfaceVariant = Color(0xFF45464F),
+            onSurfaceVariant = Color(0xFFC6C5D0),
+            outline = Color(0xFF90909A),
+            outlineVariant = Color(0xFF45464F),
+            surfaceContainerLowest = Color(0xFF0D0E13),
+            surfaceContainerLow = Color(0xFF1A1B21),
+            surfaceContainer = Color(0xFF1E1F25),
+            surfaceContainerHigh = Color(0xFF292A2F),
+            surfaceContainerHighest = Color(0xFF33343A)
+        )
+    )
+
+    val Sunset = LavenderThemePair(
+        theme = LavenderThemeName.Sunset,
+        light = LavenderPalette(
+            primary = Color(0xFFC2417B),
+            onPrimary = Color(0xFFFFFFFF),
+            primaryContainer = Color(0xFFFFD9E2),
+            onPrimaryContainer = Color(0xFF3E0021),
+            secondary = Color(0xFF4A61A8),
+            onSecondary = Color(0xFFFFFFFF),
+            secondaryContainer = Color(0xFFDDE1FF),
+            onSecondaryContainer = Color(0xFF00154B),
+            tertiary = Color(0xFF8B5E8A),
+            tertiaryContainer = Color(0xFFCD7FAF),
+            onTertiaryContainer = Color(0xFF361038),
+            error = Color(0xFFBA1A1A),
+            onError = Color(0xFFFFFFFF),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF410002),
+            background = Color(0xFFFAF7F9),
+            onBackground = Color(0xFF201A1E),
+            surface = Color(0xFFFAF7F9),
+            onSurface = Color(0xFF201A1E),
+            surfaceVariant = Color(0xFFEEDEE5),
+            onSurfaceVariant = Color(0xFF4E444B),
+            outline = Color(0xFF80747C),
+            outlineVariant = Color(0xFFD1C3CB),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFF7F1F5),
+            surfaceContainer = Color(0xFFF1EBEF),
+            surfaceContainerHigh = Color(0xFFEBE5E9),
+            surfaceContainerHighest = Color(0xFFE5DFE3)
+        ),
+        dark = LavenderPalette(
+            primary = Color(0xFFFFAECE),
+            onPrimary = Color(0xFF53002E),
+            primaryContainer = Color(0xFF721C47),
+            onPrimaryContainer = Color(0xFFFFD9E2),
+            secondary = Color(0xFFB8C5FF),
+            onSecondary = Color(0xFF192D72),
+            secondaryContainer = Color(0xFF32478E),
+            onSecondaryContainer = Color(0xFFDDE1FF),
+            tertiary = Color(0xFFEBB4E7),
+            tertiaryContainer = Color(0xFF623762),
+            onTertiaryContainer = Color(0xFFFFD7F2),
+            error = Color(0xFFFFB4AB),
+            onError = Color(0xFF690005),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = Color(0xFF171216),
+            onBackground = Color(0xFFEBE0E5),
+            surface = Color(0xFF171216),
+            onSurface = Color(0xFFEBE0E5),
+            surfaceVariant = Color(0xFF4E444B),
+            onSurfaceVariant = Color(0xFFD1C3CB),
+            outline = Color(0xFF9A8D95),
+            outlineVariant = Color(0xFF4E444B),
+            surfaceContainerLowest = Color(0xFF120D11),
+            surfaceContainerLow = Color(0xFF201A1E),
+            surfaceContainer = Color(0xFF241E22),
+            surfaceContainerHigh = Color(0xFF2F282D),
+            surfaceContainerHighest = Color(0xFF3A3338)
+        )
+    )
+
+    val all: List<LavenderThemePair> = listOf(
+        Ocean, Butterfly, Apple, Mint, Cactus, DragonFruit, Apricot, Forest, Lemon, Sunset
+    )
+
+    fun forName(name: LavenderThemeName): LavenderThemePair = when (name) {
+        LavenderThemeName.Butterfly -> Butterfly
+        LavenderThemeName.Apple -> Apple
+        LavenderThemeName.Mint -> Mint
+        LavenderThemeName.Cactus -> Cactus
+        LavenderThemeName.DragonFruit -> DragonFruit
+        LavenderThemeName.Apricot -> Apricot
+        LavenderThemeName.Forest -> Forest
+        LavenderThemeName.Lemon -> Lemon
+        LavenderThemeName.Ocean -> Ocean
+        LavenderThemeName.Sunset -> Sunset
+    }
+}

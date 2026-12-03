@@ -1,0 +1,12 @@
+{
+  "name": "nexora-cloud-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXORA CLOUD (DEV BAGJA / KRUZENLAB) - Standalone Android Kotlin + Jetpack Compose + SQLite + Telegram TDLib Project",
+  "scripts": {
+    "dev": "node .aistudio/preview-server.mjs",
+    "start": "node .aistudio/preview-server.mjs",
+    "build": "node .aistudio/verify-android-tree.mjs",
+    "lint": "node .aistudio/verify-android-tree.mjs"
+  }
+}

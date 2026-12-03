@@ -1,0 +1,130 @@
+name: Build NEXORA CLOUD Android
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      build_native_tdlib:
+        description: 'Build official TDLib C++/JNI from third_party/tdlib (requires ~25-40m on cold cache)'
+        required: false
+        default: 'true'
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build TDLib & Debug APK (JDK 17)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Android workspace structure
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run structure verification
+        run: node .aistudio/verify-android-tree.mjs
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Ensure scripts are executable
+        run: chmod +x gradlew third_party/tdlib/example/android/*.sh
+
+      - name: Optional TDLib AAR/JAR fetch (from repository secret)
+        if: ${{ secrets.TDLIB_ARCHIVE_URL != '' }}
+        env:
+          TDLIB_ARCHIVE_URL: ${{ secrets.TDLIB_ARCHIVE_URL }}
+        run: |
+          mkdir -p app/libs
+          curl -fSL "$TDLIB_ARCHIVE_URL" -o app/libs/tdlib.aar
+
+      - name: Check prebuilt TDLib binaries (app/libs + jniLibs)
+        id: prebuilt_tdlib
+        run: |
+          shopt -s nullglob
+          ARCHIVES=(app/libs/*.aar app/libs/*.jar)
+          SO_FILES=()
+          if [ -d app/src/main/jniLibs ]; then
+            while IFS= read -r -d '' f; do
+              SO_FILES+=("$f")
+            done < <(find app/src/main/jniLibs -type f -name '*.so' -print0)
+          fi
+          if [ ${#ARCHIVES[@]} -gt 0 ] && [ ${#SO_FILES[@]} -gt 0 ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "Found prebuilt TDLib archive(s) (${#ARCHIVES[@]}) and native .so (${#SO_FILES[@]})."
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache compiled TDLib Android output (Java + libtdjni.so)
+        id: tdlib_cache
+        if: ${{ inputs.build_native_tdlib != false && secrets.TDLIB_ARCHIVE_URL == '' && steps.prebuilt_tdlib.outputs.present != 'true' }}
+        uses: actions/cache@v4
+        with:
+          path: third_party/tdlib/example/android/tdlib
+          key: tdlib-android-${{ hashFiles('third_party/tdlib/CMakeLists.txt', 'third_party/tdlib/td/generate/scheme/td_api.tl', 'third_party/tdlib/example/android/build-tdlib.sh', 'third_party/tdlib/example/android/build-openssl.sh') }}
+
+      - name: Install TDLib build prerequisites
+        if: ${{ inputs.build_native_tdlib != false && secrets.TDLIB_ARCHIVE_URL == '' && steps.prebuilt_tdlib.outputs.present != 'true' && steps.tdlib_cache.outputs.cache-hit != 'true' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gperf php-cli perl ninja-build
+
+      - name: Build official TDLib for Android (from third_party/tdlib)
+        if: ${{ inputs.build_native_tdlib != false && secrets.TDLIB_ARCHIVE_URL == '' && steps.prebuilt_tdlib.outputs.present != 'true' && steps.tdlib_cache.outputs.cache-hit != 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd third_party/tdlib/example/android
+          ./fetch-sdk.sh SDK 23.2.8568313
+          ./build-openssl.sh SDK 23.2.8568313 third-party/openssl
+          ./build-tdlib.sh SDK 23.2.8568313 third-party/openssl c++_static Java 26 "arm64-v8a armeabi-v7a x86_64"
+
+      - name: Check TDLib bindings & native .so binaries (non-blocking summary)
+        run: |
+          shopt -s nullglob
+          ARCHIVES=(app/libs/*.aar app/libs/*.jar)
+          TDLIB_JAVA="third_party/tdlib/example/android/tdlib/java/org/drinkless/tdlib/TdApi.java"
+          SO_FILES=()
+          for dir in app/src/main/jniLibs third_party/tdlib/example/android/tdlib/libs; do
+            if [ -d "$dir" ]; then
+              while IFS= read -r -d '' f; do
+                SO_FILES+=("$f")
+              done < <(find "$dir" -type f -name '*.so' -print0)
+            fi
+          done
+          echo "Generated TDLib Java bindings present: $([ -f "$TDLIB_JAVA" ] && echo yes || echo no)"
+          echo "TDLib AAR/JAR count: ${#ARCHIVES[@]}"
+          echo "Native .so count: ${#SO_FILES[@]}"
+          if [ ${#SO_FILES[@]} -eq 0 ]; then
+            echo "::warning::No native TDLib .so binaries present yet. Build will proceed using compileOnly(:tdlib-contract)."
+          fi
+
+      - name: Build Debug APK (JDK 17)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          arguments: assembleDebug --no-daemon --stacktrace
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexora-cloud-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
